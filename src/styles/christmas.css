@@ -17,6 +17,100 @@ body {
   background-color: var(--xmas-cream);
 }
 
+/* Normal snow canvas */
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 44;
+}
+
+/* Header left & right hanging ornaments */
+.xmas-header {
+  overflow: visible;
+}
+
+.xmas-header-ornaments {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-header-ornaments.is-left {
+  left: 14px;
+}
+
+.xmas-header-ornaments.is-right {
+  right: 14px;
+}
+
+.xmas-ornament-item {
+  transform-origin: top center;
+  animation: xmasOrnamentSway 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.xmas-ornament-item.is-delay-1 {
+  animation-delay: 0s;
+}
+
+.xmas-ornament-item.is-delay-2 {
+  animation-delay: -1.6s;
+}
+
+.xmas-ornament-item.is-delay-3 {
+  animation-delay: -3.1s;
+}
+
+.xmas-ornament-svg {
+  display: block;
+}
+
+.xmas-confetti {
+  position: absolute;
+  top: 2px;
+  pointer-events: none;
+}
+
+.xmas-confetti-left {
+  left: -4px;
+}
+
+.xmas-confetti-right {
+  right: -4px;
+  transform: scaleX(-1);
+}
+
+@keyframes xmasOrnamentSway {
+
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-ornament-item {
+    animation: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .xmas-header-ornaments {
+    display: none;
+  }
+}
+
 /* Full-page SVG snowflakes */
 .xmas-hero-snowflakes {
   position: fixed;
@@ -32,6 +126,12 @@ body {
   pointer-events: none;
   opacity: 0.8;
   filter: drop-shadow(0 0 2px rgba(110, 80, 40, 0.55));
+}
+
+.xmas-hero-flake-inner {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
 }
 
 .xmas-hero-flake svg {
@@ -361,6 +461,7 @@ body {
     animation: none !important;
     opacity: 0.9;
   }
+
   .xmas-pack-glow:hover .product-bag-img,
   .product-card:hover,
   .xmas-product-card:hover {

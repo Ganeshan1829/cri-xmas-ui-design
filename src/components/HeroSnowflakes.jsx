@@ -17,6 +17,7 @@ const ANGLES = [0, 60, 120, 180, 240, 300];
 export default function HeroSnowflakes() {
   const containerRef = useRef(null);
   const flakeRefs = useRef([]);
+  const innerRefs = useRef([]);
 
   const flakes = useMemo(() => {
     if (typeof window === 'undefined') return [];
@@ -58,7 +59,68 @@ export default function HeroSnowflakes() {
       animations.push(anim);
     });
 
+    const cursor = { x: 0, y: 0, active: false };
+    const offsets = flakes.map(() => ({ x: 0, y: 0 }));
+    const radius = 180;
+    const maxPull = 20;
+    let rafId = 0;
+
+    const onMouseMove = (e) => {
+      cursor.x = e.clientX;
+      cursor.y = e.clientY;
+      cursor.active = true;
+    };
+
+    const onMouseLeave = () => {
+      cursor.active = false;
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeave);
+
+    const tick = () => {
+      for (let i = 0; i < flakes.length; i += 1) {
+        const el = flakeRefs.current[i];
+        const inner = innerRefs.current[i];
+        if (!el || !inner) continue;
+
+        let targetX = 0;
+        let targetY = 0;
+
+        if (cursor.active) {
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          const dx = cursor.x - cx;
+          const dy = cursor.y - cy;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist > 1 && dist < radius) {
+            const pull = (1 - dist / radius) * maxPull;
+            targetX = (dx / dist) * pull;
+            targetY = Math.max(0, dy / dist) * pull * 0.6;
+          }
+        }
+
+        const off = offsets[i];
+        off.x += (targetX - off.x) * 0.08;
+        off.y += (targetY - off.y) * 0.08;
+
+        if (Math.abs(off.x) > 0.05 || Math.abs(off.y) > 0.05) {
+          inner.style.transform = `translate3d(${off.x.toFixed(2)}px, ${off.y.toFixed(2)}px, 0)`;
+        } else if (inner.style.transform) {
+          inner.style.transform = '';
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
     return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseleave', onMouseLeave);
       animations.forEach((anim) => anim.cancel());
     };
   }, [flakes]);
@@ -80,11 +142,18 @@ export default function HeroSnowflakes() {
             height: `${f.size}px`,
           }}
         >
-          <svg viewBox="-25 -25 50 50" fill="none" stroke="#fffaf0" strokeWidth="2" strokeLinecap="round">
-            {ANGLES.map((angle) => (
-              <path key={angle} d={f.armPath} transform={`rotate(${angle})`} />
-            ))}
-          </svg>
+          <div
+            ref={(el) => {
+              innerRefs.current[i] = el;
+            }}
+            className="xmas-hero-flake-inner"
+          >
+            <svg viewBox="-25 -25 50 50" fill="none" stroke="#fffaf0" strokeWidth="2" strokeLinecap="round">
+              {ANGLES.map((angle) => (
+                <path key={angle} d={f.armPath} transform={`rotate(${angle})`} />
+              ))}
+            </svg>
+          </div>
         </div>
       ))}
     </div>

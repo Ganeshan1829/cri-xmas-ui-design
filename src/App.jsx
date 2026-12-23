@@ -4,6 +4,8 @@ import { StoreProvider } from './context/StoreContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import HeroSnowflakes from './components/HeroSnowflakes';
+import Snowfall from './components/Snowfall';
+import ChristmasIntro from './components/ChristmasIntro';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -36,6 +38,8 @@ export default function App() {
     <BrowserRouter>
       <StoreProvider>
         <ScrollToTop />
+        <ChristmasIntro />
+        <Snowfall />
         <HeroSnowflakes />
         <Header />
         <Routes>
