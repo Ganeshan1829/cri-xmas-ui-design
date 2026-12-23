@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Chennai Rice Industries — Temporary Christmas Edition Styles
+   Remove this stylesheet import in main.jsx after the festive season.
+   Palette: Deep Green #0F3D2E | Brand Red #7B1E2B | Champagne Gold #C9A24A | Cream #F9F5EA
+   ========================================================================== */
+
+:root {
+  --xmas-green: #0F3D2E;
+  --xmas-green-deep: #0b2e22;
+  --xmas-red: #7B1E2B;
+  --xmas-gold: #C9A24A;
+  --xmas-cream: #F9F5EA;
+  --xmas-snow: #ffffff;
+}
+
+body {
+  background-color: var(--xmas-cream);
+}
+
+/* Snowfall canvas */
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+}
+
+/* Bestsellers interactive slider overrides */
+.xmas-showcase {
+  position: relative;
+  padding-bottom: 48px;
+  transition: background-color 0.4s ease;
+}
+
+.xmas-showcase .showcase-slide {
+  position: relative !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.xmas-pack-glow .product-bag-img {
+  filter: drop-shadow(0 18px 34px rgba(15, 61, 46, 0.16));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.xmas-pack-glow:hover .product-bag-img {
+  transform: translateY(-4px) scale(1.02);
+  filter: drop-shadow(0 22px 38px rgba(201, 162, 74, 0.32));
+}
+
+.xmas-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 4;
+}
+
+.xmas-slider-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(123, 30, 43, 0.3);
+  background: var(--xmas-snow);
+  color: var(--xmas-red);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.xmas-slider-btn:hover {
+  background: var(--xmas-red);
+  color: var(--xmas-snow);
+  border-color: var(--xmas-red);
+}
+
+.xmas-slider-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.xmas-slider-dot {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4a2c22;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.xmas-slider-dot.is-active {
+  background: var(--xmas-green);
+  color: var(--xmas-cream);
+  border-color: var(--xmas-gold);
+  box-shadow: 0 4px 12px rgba(15, 61, 46, 0.22);
+}
+
+/* Product cards gold border & soft glow on hover */
+.product-card,
+.xmas-product-card {
+  border: 1px solid rgba(201, 162, 74, 0.45) !important;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+
+.product-card:hover,
+.xmas-product-card:hover {
+  border-color: var(--xmas-gold) !important;
+  box-shadow: 0 14px 32px rgba(201, 162, 74, 0.24), 0 4px 12px rgba(15, 61, 46, 0.1) !important;
+  transform: translateY(-4px);
+}
+
+/* Christmas greeting band above footer */
+.xmas-greeting-band {
+  background: linear-gradient(135deg, var(--xmas-red) 0%, #5c131d 55%, var(--xmas-green) 100%);
+  color: var(--xmas-cream);
+  padding: 56px 0 64px;
+  text-align: center;
+  position: relative;
+  border-top: 2px solid var(--xmas-gold);
+}
+
+.xmas-greeting-inner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.xmas-greeting-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--xmas-gold);
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.xmas-greeting-line {
+  width: 48px;
+  height: 1px;
+  background: rgba(201, 162, 74, 0.65);
+}
+
+.xmas-greeting-title {
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  color: var(--xmas-snow);
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+.xmas-greeting-text {
+  color: rgba(249, 245, 234, 0.9);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  margin: 0 0 26px;
+}
+
+.xmas-greeting-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.xmas-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--xmas-gold);
+  color: #24170a;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.xmas-btn-gold:hover {
+  background: #d9b96a;
+  transform: translateY(-1px);
+}
+
+.xmas-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 74, 0.75);
+  color: var(--xmas-cream);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.xmas-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Deep green Christmas footer with snowy paddy-field silhouette */
+.xmas-footer {
+  background-color: var(--xmas-green) !important;
+  position: relative;
+  padding-top: 64px !important;
+  border-top: 1px solid rgba(201, 162, 74, 0.4);
+}
+
+.xmas-footer-silhouette {
+  position: absolute;
+  top: -48px;
+  left: 0;
+  right: 0;
+  height: 56px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-footer-silhouette svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.xmas-footer .foot-title {
+  color: var(--xmas-gold) !important;
+}
+
+.xmas-footer .foot-rule {
+  background: rgba(201, 162, 74, 0.55) !important;
+}
+
+.xmas-footer .foot-bottom {
+  background: var(--xmas-green-deep) !important;
+  border-top: 1px solid rgba(201, 162, 74, 0.25);
+}
+
+.foot-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.xmas-foot-note {
+  color: var(--xmas-gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+/* Shared inner-page shell for subpages */
+.page-shell {
+  padding: 132px 0 80px;
+  min-height: 70vh;
+}
+
+.page-hero-band {
+  background: linear-gradient(135deg, var(--xmas-red) 0%, #52101a 100%);
+  color: var(--xmas-cream);
+  padding: 52px 0;
+  margin-bottom: 44px;
+  border-bottom: 2px solid var(--xmas-gold);
+}
+
+.page-hero-band h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  margin: 0 0 10px;
+  color: var(--xmas-snow);
+}
+
+.page-hero-band p {
+  max-width: 680px;
+  color: rgba(249, 245, 234, 0.88);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.xmas-demo-banner {
+  background: #fff9eb;
+  border: 1px solid var(--xmas-gold);
+  border-left: 4px solid var(--xmas-green);
+  color: #33241f;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+.xmas-form-card {
+  background: var(--xmas-snow);
+  border: 1px solid rgba(201, 162, 74, 0.45);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 28px rgba(51, 36, 31, 0.06);
+}
+
+.xmas-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.xmas-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #4a2c22;
+}
+
+.xmas-field input,
+.xmas-field select,
+.xmas-field textarea {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #d5c8b4;
+  font-family: var(--sans);
+  font-size: 0.96rem;
+  background: #fdfbf6;
+  color: #33241f;
+}
+
+.xmas-field input:focus,
+.xmas-field select:focus,
+.xmas-field textarea:focus {
+  outline: 2px solid rgba(201, 162, 74, 0.55);
+  border-color: var(--xmas-gold);
+}
+
+.xmas-error {
+  color: #9e1b29;
+  font-size: 0.82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb {
+    animation: none !important;
+    opacity: 0.9;
+  }
+  .xmas-pack-glow:hover .product-bag-img,
+  .product-card:hover,
+  .xmas-product-card:hover {
+    transform: none !important;
+  }
+}
