@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { StoreProvider } from './context/StoreContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import Snowfall from './components/Snowfall';
+import HeroSnowflakes from './components/HeroSnowflakes';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -36,7 +36,7 @@ export default function App() {
     <BrowserRouter>
       <StoreProvider>
         <ScrollToTop />
-        <Snowfall />
+        <HeroSnowflakes />
         <Header />
         <Routes>
           <Route path="/" element={<HomePage />} />

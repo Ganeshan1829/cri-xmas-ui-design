@@ -17,14 +17,27 @@ body {
   background-color: var(--xmas-cream);
 }
 
-/* Snowfall canvas */
-.xmas-snow-canvas {
+/* Full-page SVG snowflakes */
+.xmas-hero-snowflakes {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
   z-index: 45;
+}
+
+.xmas-hero-flake {
+  position: absolute;
+  top: -30px;
+  pointer-events: none;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 2px rgba(110, 80, 40, 0.55));
+}
+
+.xmas-hero-flake svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Bestsellers interactive slider overrides */
