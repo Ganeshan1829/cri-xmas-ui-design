@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ASSETS } from "../data/homeData";
 import "../styles/ChristmasIntro.css";
 
-const FLAKE_COUNT = 25;
+const FLAKE_COUNT = 12;
 
 function shouldShow() {
   if (typeof window === "undefined") return false;
@@ -12,11 +13,41 @@ export default function ChristmasIntro() {
   const [show] = useState(shouldShow);
   const [started, setStarted] = useState(false);
   const [usePoster, setUsePoster] = useState(false);
+  const [logoSrc, setLogoSrc] = useState(ASSETS.logoOnLight);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (!show) return undefined;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+
+    html.classList.add("xi-scroll-lock");
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+
+    return () => {
+      html.classList.remove("xi-scroll-lock");
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+    };
+  }, [show]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!show || !video) return undefined;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+    return undefined;
+  }, [show]);
 
   useEffect(() => {
     if (!show || started) return undefined;
     const fallbackTimer = setTimeout(() => {
-      setUsePoster(true);
       setStarted(true);
     }, 1500);
     return () => clearTimeout(fallbackTimer);
@@ -26,61 +57,58 @@ export default function ChristmasIntro() {
 
   return (
     <div className={`xi${started ? " is-active" : ""}`} aria-hidden="true">
-      {/* ~25 small gold snowflakes falling slowly behind the video */}
+      {/* Subtle soft snow dots (<= 12) */}
       <div className="xi-snowflakes">
         {Array.from({ length: FLAKE_COUNT }, (_, i) => (
           <i
             key={i}
             className="xi-flake"
             style={{
-              left: `${(i * 41 + 7) % 98}%`,
-              width: `${4 + (i % 3) * 1.5}px`,
-              height: `${4 + (i % 3) * 1.5}px`,
-              animationDuration: `${6 + (i % 5) * 1.4}s`,
-              animationDelay: `${-(i % 7) * 1.1}s`,
+              left: `${(i * 43 + 8) % 94}%`,
+              animationDuration: `${7 + (i % 4) * 1.4}s`,
+              animationDelay: `${-(i % 6) * 1.1}s`,
             }}
           />
         ))}
       </div>
 
-      {/* Soft snowy hill along the bottom */}
-      <svg
-        className="xi-hill"
-        viewBox="0 0 1440 180"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M0,115 C320,35 640,140 980,75 C1190,36 1340,70 1440,95 L1440,180 L0,180 Z"
-          fill="#ffffff"
-          opacity="0.72"
+      {/* Centred single-column layout: logo, sleigh video, heading, subtitle */}
+      <div className="xi-logo-wrap">
+        <img
+          className="xi-logo"
+          src={logoSrc}
+          alt="Chennai Rice Industries"
+          onError={() => {
+            if (logoSrc !== ASSETS.logo) setLogoSrc(ASSETS.logo);
+          }}
         />
-        <path
-          d="M0,138 C360,92 740,158 1120,104 C1280,82 1380,106 1440,122 L1440,180 L0,180 Z"
-          fill="#fffdf7"
-        />
-      </svg>
+      </div>
 
-      {/* Moving wrapper with mix-blend-mode: multiply directly on .xi */}
+      {/* Moving wrapper: mix-blend-mode: multiply directly over .xi gradient */}
       <div className="xi-stage">
         <div className="xi-float">
-          {usePoster ? (
-            <img className="xi-media" src="/santa-poster.webp" alt="" />
-          ) : (
-            <video
-              className="xi-media"
-              src="/santa.mp4"
-              muted
-              autoPlay
-              loop
-              playsInline
-              preload="auto"
-              onPlaying={() => setStarted(true)}
-              onError={() => {
-                setUsePoster(true);
-                setStarted(true);
-              }}
-            />
-          )}
+          <div className="xi-crop">
+            {usePoster ? (
+              <img className="xi-media" src="/santa-poster.webp" alt="" />
+            ) : (
+              <video
+                ref={videoRef}
+                className="xi-media"
+                src="/santa.mp4"
+                muted
+                autoPlay
+                loop
+                playsInline
+                preload="auto"
+                onPlay={() => setStarted(true)}
+                onPlaying={() => setStarted(true)}
+                onError={() => {
+                  setUsePoster(true);
+                  setStarted(true);
+                }}
+              />
+            )}
+          </div>
         </div>
       </div>
 
